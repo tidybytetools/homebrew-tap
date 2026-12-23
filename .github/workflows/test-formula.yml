@@ -1,0 +1,43 @@
+name: Test formula
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: brew install + brew test (Linuxbrew)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@main
+
+      - name: Tap this checkout as tidybytetools/tap
+        run: |
+          brew tap tidybytetools/tap "$GITHUB_WORKSPACE"
+          brew tap-info tidybytetools/tap
+
+      - name: brew style
+        run: brew style tidybytetools/tap
+
+      - name: brew audit --strict
+        run: brew audit --strict --online tidybytetools/tap/mcp-tool-lint
+
+      - name: brew install --build-from-source
+        run: brew install --build-from-source tidybytetools/tap/mcp-tool-lint
+
+      - name: brew test
+        run: brew test --verbose tidybytetools/tap/mcp-tool-lint
+
+      - name: Verify installed CLI
+        run: |
+          brew list --versions mcp-tool-lint
+          which mcp-tool-lint
+          mcp-tool-lint --version
+          test "$(mcp-tool-lint --version)" = "mcp-tool-lint 1.0.0"
