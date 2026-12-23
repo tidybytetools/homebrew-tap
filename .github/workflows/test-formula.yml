@@ -18,10 +18,14 @@ jobs:
       - name: Set up Homebrew
         uses: Homebrew/actions/setup-homebrew@main
 
-      - name: Tap this checkout as tidybytetools/tap
+      # setup-homebrew already taps this checkout as tidybytetools/tap (symlinked to the workspace).
+      - name: Confirm the local checkout is tapped as tidybytetools/tap
         run: |
-          brew tap tidybytetools/tap "$GITHUB_WORKSPACE"
           brew tap-info tidybytetools/tap
+          tap_dir="$(brew --repository tidybytetools/tap)"
+          echo "tap dir: $tap_dir -> $(readlink -f "$tap_dir")"
+          test "$(readlink -f "$tap_dir")" = "$(readlink -f "$GITHUB_WORKSPACE")"
+          git -C "$tap_dir" rev-parse HEAD
 
       - name: brew style
         run: brew style tidybytetools/tap
