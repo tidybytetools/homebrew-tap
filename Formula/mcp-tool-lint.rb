@@ -3,8 +3,8 @@ class McpToolLint < Formula
 
   desc "Fast CLI and MCP server to lint MCP tool JSON schemas and token budgets"
   homepage "https://tidybytetools.com/tools/mcp-lint/"
-  url "https://files.pythonhosted.org/packages/84/ab/7576355d730bc46d94fd514f0af86ecfe080998a7adbf74a24a619ed2971/mcp_tool_lint-1.0.0.tar.gz"
-  sha256 "ace411139d45c5c28d2ef589a6e76e2b2250b15df8499286984c77936c477fa4"
+  url "https://files.pythonhosted.org/packages/de/61/da0fd6811b85c82ad2572d5b273f31f8acf008a54b6794b78c0a17770448/mcp_tool_lint-1.1.0.tar.gz"
+  sha256 "c0ce3fdecdaeb1ed1107703d9a2971c1f39e16133147e33032a0f944df576424"
   license "MIT"
 
   depends_on "python@3.12"
